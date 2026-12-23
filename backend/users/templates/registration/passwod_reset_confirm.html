@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINORA - Reset Password</title>
+</head>
+<body>
+    <h1>FINORA</h1>
+    <h2>Create a New Password</h2>
+
+    {% if validlink %}
+
+        <p>Enter your new password below.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div>
+                <label for="{{ form.new_password1.id_for_label }}">
+                    New Password
+                </label>
+                {{ form.new_password1 }}
+                {{ form.new_password1.errors }}
+            </div>
+
+            <div>
+                <label for="{{ form.new_password2.id_for_label }}">
+                    Confirm New Password
+                </label>
+                {{ form.new_password2 }}
+                {{ form.new_password2.errors }}
+            </div>
+
+            <button type="submit">Reset Password</button>
+        </form>
+
+    {% else %}
+
+        <p>This password reset link is invalid or has expired.</p>
+        <p>Please request a new password reset link.</p>
+
+    {% endif %}
+</body>
+</html>
