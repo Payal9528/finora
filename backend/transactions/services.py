@@ -199,6 +199,14 @@ def update_transaction(instance, user, validated_data):
     with db_transaction.atomic():
         instance = lock_transaction_record(instance, user)
 
+        if instance.bill_payments.exists():
+            raise serializers.ValidationError({
+                "detail": (
+                    "This transaction is linked to a bill payment and cannot "
+                    "be updated directly. Manage it through the bill payment workflow."
+                )
+            })
+
         if instance.is_voided:
             raise serializers.ValidationError({
                 "detail": "A voided transaction cannot be updated."
@@ -276,6 +284,14 @@ def update_transaction(instance, user, validated_data):
 def void_transaction(instance, user, reason=None):
     with db_transaction.atomic():
         instance = lock_transaction_record(instance, user)
+
+        if instance.bill_payments.exists():
+            raise serializers.ValidationError({
+                "detail": (
+                    "This transaction is linked to a bill payment and cannot "
+                    "be voided directly. Manage it through the bill payment workflow."
+                )
+            })
 
         if instance.is_voided:
             raise serializers.ValidationError({

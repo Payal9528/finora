@@ -28,15 +28,14 @@ urlpatterns = [
     ),
 
     # Transactions APIs
-    path(
-        "api/transactions/",
-        include("transactions.urls"),
-    ),
+    path("api/transactions/", include("transactions.urls")),
+
     # Accounts APIs
-    path(
-        "api/accounts/",
-        include("accounts.urls"),
-    ),
+    path("api/accounts/", include("accounts.urls")),
+
+    # Audit APIs
     path("api/audit/", include("audit.urls")),
 
+    # Bills APIs
+    path("api/bills/", include("bills.urls")),
 ]
