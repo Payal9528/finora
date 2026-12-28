@@ -20,3 +20,6 @@ finora_app/ios/Flutter/Generated.xcconfig
 .vscode/
 .idea/
 Thumbs.db
+
+**/node_modules/
+
