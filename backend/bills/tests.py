@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.utils import timezone
 
 from rest_framework import status
-from rest_framework.test import APITestCase
+from rest_framework.test import APITestCase, APIClient
 
 from accounts.models import Account
 from transactions.models import Transaction
@@ -47,6 +47,7 @@ class BillAPITests(APITestCase):
             opening_balance_paise=100000,
         )
 
+        self.client = APIClient()
         self.client.force_authenticate(user=self.user)
 
         self.bill = Bill.objects.create(
@@ -123,7 +124,7 @@ class BillAPITests(APITestCase):
         self.assertEqual(response.data["amount_paise"], 20000)
 
         self.bill.refresh_from_db()
-        self.assertEqual(self.bill.payments.count(), 1)
+        self.assertEqual(BillPayment.objects.filter(bill=self.bill).count(), 1)
 
     def test_full_payment_marks_bill_as_paid(self):
         response = self.client.post(

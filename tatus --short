@@ -1,0 +1,7 @@
+ backend/bills/serializers.py     | 159 [32m+++++++++++++[m
+ backend/bills/tests.py           | 488 [32m++++++++++++++++++++++++++++++++++++++[m[31m-[m
+ backend/bills/urls.py            |  26 [32m+++[m
+ backend/bills/views.py           | 247 [32m+++++++++++++++++++[m[31m-[m
+ backend/config/urls.py           |  15 [32m+[m[31m-[m
+ backend/transactions/services.py |  16 [32m++[m
+ 6 files changed, 939 insertions(+), 12 deletions(-)
