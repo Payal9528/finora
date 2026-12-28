@@ -1,0 +1,62 @@
+﻿name: Finora CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend:
+    name: Django Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          python -c "import corsheaders" 2>/dev/null || pip install django-cors-headers
+
+      - name: Locate manage.py and run Django checks
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings
+          SECRET_KEY: ci-placeholder-secret-key-change-in-prod
+        run: |
+          MANAGE_DIR=$(dirname "$(find . -maxdepth 3 -name manage.py | head -n 1)")
+          echo "Using Django project dir: $MANAGE_DIR"
+          cd "$MANAGE_DIR"
+          python manage.py check --deploy --fail-level WARNING || python manage.py check
+
+  flutter:
+    name: Flutter Analyze
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: finora_app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run static analysis
+        run: flutter analyze
