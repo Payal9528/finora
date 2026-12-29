@@ -33,6 +33,7 @@ jobs:
       - name: Locate manage.py and run Django checks
         env:
           DJANGO_SETTINGS_MODULE: config.settings
+          DJANGO_SECRET_KEY: ci-placeholder-secret-key-change-in-prod
           SECRET_KEY: ci-placeholder-secret-key-change-in-prod
         run: |
           MANAGE_DIR=$(dirname "$(find . -maxdepth 3 -name manage.py | head -n 1)")
