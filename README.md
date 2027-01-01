@@ -50,3 +50,4 @@ finora/
 │       ├── core/       # API client and shared infrastructure
 │       └── features/   # Feature-specific screens and providers
 └── .github/workflows/  # Continuous integration
+  
