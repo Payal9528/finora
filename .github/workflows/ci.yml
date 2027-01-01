@@ -40,7 +40,7 @@ jobs:
           MANAGE_DIR=$(dirname "$(find . -maxdepth 3 -name manage.py | head -n 1)")
           echo "Using Django project dir: $MANAGE_DIR"
           cd "$MANAGE_DIR"
-          python manage.py check --deploy --fail-level WARNING || python manage.py check
+          python manage.py check --deploy --fail-level WARNING
 
   flutter:
     name: Flutter Analyze
