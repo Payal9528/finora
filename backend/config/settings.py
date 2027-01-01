@@ -40,8 +40,12 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
 
     SECURE_HSTS_SECONDS = 31536000
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
-    SECURE_HSTS_PRELOAD = False
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = os.environ.get(
+        "DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS", "False"
+    ).lower() == "true"
+    SECURE_HSTS_PRELOAD = os.environ.get(
+        "DJANGO_SECURE_HSTS_PRELOAD", "False"
+    ).lower() == "true"
 
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = "DENY"
